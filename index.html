@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>EASYPRO - Assurance Professionnelle</title>
+    
+    <!-- Bootstrap 5 CSS + Icons + Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ===== RESET & CONSERVATION DU DESIGN ORIGINAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        /* === HEADER : respect du design initial (flex, marges) === */
+        header {
+            margin: 15px 80px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .logo a {
+            color: white;
+            background-color: #9B88FC;
+            border-radius: 10px;
+            font-size: 3em;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        /* Navigation desktop (version originale) */
+        nav {
+            width: 100%;
+            padding: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: space-between;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        li a {
+            font-size: 20px;
+            text-decoration: none;
+            color: #212529;
+            transition: 0.2s;
+        }
+
+        .L2 {
+            background-color: white;
+            border-radius: 10px;
+        }
+
+        .L2 a {
+            background-color: white;
+            border: 2px solid #9B88FC;
+            border-radius: 35px;
+            padding: 10px;
+            display: inline-block;
+        }
+
+        .L2 a:hover {
+            background-color: #9B88FC;
+            border: 2px solid #9B88FC;
+            color: white;
+        }
+
+        .L3 a {
+            background-color: #9B88FC;
+            border: 2px solid #9B88FC;
+            border-radius: 30px;
+            padding: 10px;
+            color: white;
+            display: inline-block;
+        }
+
+        .L3 a:hover {
+            background-color: white;
+            border: 2px solid #9B88FC;
+            color: #9B88FC;
+        }
+
+        /* SECTION MILIEU (gauche/droite) Design identique */
+        .milieu {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            background-color: #EEEBFE;
+            border-radius: 30px;
+            margin: 30px auto;
+            width: 87%;
+            padding: 30px 40px;
+        }
+
+        .gauche {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .droite {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* image améliorée : forme douce, ombre, adaptation */
+        .droite img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 40px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.25s ease;
+        }
+
+        .droite img:hover {
+            transform: scale(1.01);
+        }
+
+        h1 {
+            font-size: 3em;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .divgauche1 span {
+            color: #6550D1;
+            font-weight: bold;
+            font-size: 25px;
+        }
+
+        .divgauche1 p {
+            font-size: 18px;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        .divgauche2 {
+            display: flex;
+            width: 100%;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .lien1 {
+            background-color: #9B88FC;
+            border: 2px solid #9B88FC;
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-size: 18px;
+            text-decoration: none;
+            color: white;
+            transition: 0.2s;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .lien1:hover {
+            background-color: white;
+            border: 2px solid #9B88FC;
+            color: #9B88FC;
+        }
+
+        .lien2 {
+            background-color: white;
+            border: 2px solid #9B88FC;
+            border-radius: 35px;
+            padding: 10px 20px;
+            font-size: 18px;
+            text-decoration: none;
+            color: #212529;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .lien2:hover {
+            background-color: #9B88FC;
+            border: 2px solid #9B88FC;
+            color: white;
+        }
+
+        .bas {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 30px 80px;
+            color: #2c2c2c;
+        }
+
+        /* ===== MENU HAMBURGER (pour tablettes et mobiles) ===== */
+        /* Cacher le menu hamburger par défaut sur desktop */
+        .hamburger-menu {
+            display: none;
+            cursor: pointer;
+            background: #9B88FC;
+            width: 52px;
+            height: 52px;
+            border-radius: 40px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 6px;
+            transition: 0.2s;
+            border: none;
+        }
+
+        .hamburger-menu span {
+            display: block;
+            width: 26px;
+            height: 3px;
+            background-color: white;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .hamburger-menu:hover {
+            background-color: #7b65e6;
+        }
+
+        /* Sidebar overlay pour le menu mobile */
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            max-width: 320px;
+            height: 100%;
+            background-color: white;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: left 0.3s ease;
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        .mobile-nav-overlay.active {
+            left: 0;
+        }
+
+        .close-menu {
+            background: transparent;
+            border: none;
+            font-size: 32px;
+            font-weight: bold;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            cursor: pointer;
+            color: #9B88FC;
+        }
+
+        .mobile-nav-overlay ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 50px;
+        }
+
+        .mobile-nav-overlay ul li {
+            margin: 25px 0;
+        }
+
+        .mobile-nav-overlay ul li a {
+            font-size: 22px;
+            font-weight: 500;
+            text-decoration: none;
+            color: #1f1f1f;
+            display: block;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-nav-overlay ul li.L3 a {
+            background-color: #9B88FC;
+            color: white;
+            padding: 12px 15px;
+            border-radius: 40px;
+            text-align: center;
+        }
+
+        .mobile-nav-overlay ul li.L2 a {
+            border: 2px solid #9B88FC;
+            padding: 12px 15px;
+            border-radius: 40px;
+            background: white;
+            color: #9B88FC;
+            text-align: center;
+        }
+
+        .overlay-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay-backdrop.active {
+            display: block;
+        }
+
+        /* ===== RESPONSIVE : Tablettes & Mobiles ===== */
+        @media (max-width: 1024px) {
+            /* Cacher la nav classique (UL) */
+            nav {
+                display: none;
+            }
+            
+            /* Afficher le menu hamburger */
+            .hamburger-menu {
+                display: flex;
+                margin-left: auto;
+            }
+            
+            header {
+                margin: 15px 30px;
+                gap: 20px;
+                justify-content: space-between;
+            }
+            
+            .logo a {
+                font-size: 2.2em;
+            }
+            
+            /* SUR TABLETTE : L'IMAGE PASSE EN HAUT AVANT LE H1 */
+            /* On inverse l'ordre visuel en flex column mais avec order */
+            .milieu {
+                flex-direction: column;
+                width: 92%;
+                padding: 30px 25px;
+                gap: 25px;
+            }
+            
+            /* La colonne droite (image) passe en premier dans l'ordre d'affichage */
+            .droite {
+                width: 100%;
+                order: 1;  /* L'image apparaît en PREMIER */
+                margin-bottom: 10px;
+            }
+            
+            .gauche {
+                width: 100%;
+                text-align: center;
+                align-items: center;
+                order: 2;  /* Le texte (h1, spans, boutons) vient APRÈS l'image */
+            }
+            
+            h1 {
+                font-size: 2.5em;
+                text-align: center;
+            }
+            
+            .divgauche1 p {
+                text-align: center;
+            }
+            
+            .divgauche2 {
+                justify-content: center;
+            }
+            
+            .bas {
+                font-size: 1.6em;
+                margin: 30px 30px;
+                text-align: center;
+            }
+            
+            .droite img {
+                max-width: 380px;
+                border-radius: 35px;
+                display: block;
+                margin: 0 auto;
+            }
+        }
+
+        /* Mobiles (<= 768px) : même logique (image en haut, puis h1) */
+        @media (max-width: 768px) {
+            header {
+                margin: 12px 20px;
+            }
+            
+            .logo a {
+                font-size: 1.8em;
+                padding: 4px 8px;
+            }
+            
+            .hamburger-menu {
+                width: 46px;
+                height: 46px;
+            }
+            
+            .hamburger-menu span {
+                width: 22px;
+                height: 2.5px;
+            }
+            
+            .milieu {
+                width: 95%;
+                padding: 20px 16px;
+                gap: 20px;
+            }
+            
+            /* Ordre identique : image d'abord, puis texte */
+            .droite {
+                order: 1;
+                margin-bottom: 5px;
+            }
+            
+            .gauche {
+                order: 2;
+            }
+            
+            h1 {
+                font-size: 1.9em;
+            }
+            
+            .divgauche1 span {
+                font-size: 1.3rem;
+            }
+            
+            .divgauche1 p {
+                font-size: 0.95rem;
+                padding: 0 5px;
+            }
+            
+            .lien1, .lien2 {
+                font-size: 16px;
+                padding: 8px 16px;
+            }
+            
+            .bas {
+                font-size: 1.4em;
+                margin: 25px 20px;
+            }
+            
+            .droite img {
+                max-width: 280px;
+                border-radius: 30px;
+            }
+        }
+
+        /* petits écrans ( <= 480px) */
+        @media (max-width: 480px) {
+            .divgauche2 {
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+            }
+            
+            .lien1, .lien2 {
+                width: 80%;
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 1.6em;
+            }
+            
+            .bas {
+                font-size: 1.2em;
+            }
+            
+            .droite img {
+                max-width: 240px;
+            }
+        }
+
+        /* Écrans très larges (optionnel) */
+        @media (min-width: 1400px) {
+            .milieu {
+                max-width: 1300px;
+            }
+        }
+        
+        /* garder la cohérence des boutons et a */
+        a {
+            transition: all 0.2s ease;
+        }
+        
+        /* Pour les très petites tablettes en mode portrait, conserver l'image en haut */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            /* renforcer que l'ordre est bien image en haut, h1 en bas */
+            .milieu {
+                flex-direction: column;
+            }
+            .droite {
+                order: 1;
+            }
+            .gauche {
+                order: 2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="#">EASYPRO</a>
+        </div>
+        
+        <!-- Navigation desktop (version originale intacte) -->
+        <nav>
+            <ul>
+                <li class="L1"><a href="#">Les assurances</a></li>
+                <li class="L1"><a href="#">Les Activités Couvertes</a></li>
+                <li class="L1"><a href="#">Les services</a></li>
+                <li class="L2"><a href="#">Mon activité <i class="fa-solid fa-magnifying-glass"></i></a></li>
+                <li class="L3"><a href="#">Je m'assure   ></a></li>
+            </ul>
+        </nav>
+
+        <!-- Menu hamburger (trois traits) pour tablettes / mobiles -->
+        <button class="hamburger-menu" id="hamburgerBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Overlay & Menu Mobile ( structure similaire aux liens d'origine) -->
+    <div class="overlay-backdrop" id="backdrop"></div>
+    <div class="mobile-nav-overlay" id="mobileMenu">
+        <button class="close-menu" id="closeMenuBtn">&times;</button>
+        <ul>
+            <li class="L1"><a href="#">Les assurances</a></li>
+            <li class="L1"><a href="#">Les Activités Couvertes</a></li>
+            <li class="L1"><a href="#">Les services</a></li>
+            <li class="L2"><a href="#">Mon activité <i class="fa-solid fa-magnifying-glass"></i></a></li>
+            <li class="L3"><a href="#">Je m'assure   ></a></li>
+        </ul>
+    </div>
+
+    <!-- Section principale : milieu avec image améliorée -->
+    <section class="milieu">
+        <!-- Attention : l'ordre HTML reste gauche/droite mais en CSS sur tablette on inverse l'affichage 
+             avec order pour que l'image (droite) passe en premier avant le h1 -->
+        <div class="gauche">
+            <h1>
+                L'assurance <br>
+                professionnelle qui vous facilite la vie
+            </h1>
+            <div class="divgauche1">
+                <span>EasyPro Assur</span>
+                <p>
+                    La solution d'assurance de tous les professionnelle: <br>
+                    indépendant, auto-entrepreneur, Startup et tous type de <br>
+                    sociétés
+                </p>
+            </div>
+            <div class="divgauche2">
+                <a href="#" class="lien1">Je m'assure ></a>
+                <a href="#" class="lien2">Voir les assurances</a>
+            </div>
+        </div>
+        <div class="droite">
+            <!-- Image optimisée visuellement : arrondi, ombre, adaptative -->
+            <img src="homme.jpeg" alt="image de profile - professionnel confiant" width="500" height="500">
+        </div>
+    </section>
+
+    <section class="bas">
+        <span>On vous fait gagner du temps</span>
+    </section>
+
+    <!-- Bootstrap JS Bundle (pour d'éventuels composants) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Gestion du menu hamburger (trois traits) pour tablettes/mobiles
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const backdrop = document.getElementById('backdrop');
+        const closeMenuBtn = document.getElementById('closeMenuBtn');
+
+        function openMenu() {
+            mobileMenu.classList.add('active');
+            backdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.remove('active');
+            backdrop.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        hamburgerBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        backdrop.addEventListener('click', closeMenu);
+
+        // Fermer avec la touche Echap
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                closeMenu();
+            }
+        });
+
+        // Pour que les liens dans le menu mobile ferment également le menu (UX)
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                closeMenu();
+            });
+        });
+        
+        // Gestion améliorée de l'image (fallback élégant si fichier homme.jpeg absent)
+        const profileImg = document.querySelector('.droite img');
+        if (profileImg) {
+            profileImg.onerror = function() {
+                // En cas d'absence de l'image originale, on crée un fond élégant avec une icône pro
+                // Sans dénaturer le design, on garde l'esthétique
+                if(!this.hasAttribute('data-fallback')) {
+                    this.setAttribute('data-fallback', 'true');
+                    this.style.objectFit = 'cover';
+                    this.style.background = 'linear-gradient(135deg, #9B88FC 0%, #c4b5fd 100%)';
+                    this.style.minHeight = '280px';
+                    this.style.display = 'flex';
+                    this.style.alignItems = 'center';
+                    this.style.justifyContent = 'center';
+                    this.style.color = 'white';
+                    this.style.fontWeight = 'bold';
+                    // On tente de remplacer par un pseudo-élément via un parent? On modifie l'attribut alt
+                    this.alt = "Photo professionnel (illustration)";
+                    // On peut aussi afficher une icône font-awesome en utilisant un wrapper mais on évite JS lourd
+                    // Pour rester propre, on crée un conteneur autour mais le plus simple: on ajoute un texte par-dessus?
+                    // Mais le mieux: on conserve la structure sans casser. On ajoute simplement un fond et on enlève src cassé
+                    this.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 500'%3E%3Crect width='500' height='500' fill='%239B88FC'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='28' font-family='Arial'%3EPro%3C/text%3E%3C/svg%3E";
+                }
+            };
+        }
+        
+        // Gestion du redimensionnement : si on passe en mode desktop (>1024px) et que menu mobile ouvert on ferme
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 1024) {
+                if (mobileMenu.classList.contains('active')) {
+                    closeMenu();
+                }
+            }
+            // Optionnel : pour les tablettes en orientation, le design garde bien l'ordre (image puis texte)
+            // Rien de plus à faire car ordre géré par media queries.
+        });
+        
+        // Pour garantir que sur tablette l'image soit bien avant le h1 même si redimensionnement dynamique
+        // Petit renforcement: écouter l'orientation change
+        window.addEventListener('orientationchange', function() {
+            setTimeout(() => {
+                if (window.innerWidth <= 1024) {
+                    // Vérification que les ordres CSS s'appliquent bien (c'est déjà le cas)
+                    const droiteElem = document.querySelector('.milieu .droite');
+                    const gaucheElem = document.querySelector('.milieu .gauche');
+                    if (droiteElem && gaucheElem && window.getComputedStyle(droiteElem).order === '1') {
+                        // tout est bon
+                    }
+                }
+            }, 30);
+        });
+    </script>
+</body>
+</html>
